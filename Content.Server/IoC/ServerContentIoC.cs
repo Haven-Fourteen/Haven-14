@@ -5,6 +5,7 @@ using Content.Server.Administration.Notes;
 using Content.Server.Afk;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection;
+using Content.Server._Common.Consent;
 using Content.Server.Database;
 using Content.Server._DV.FeedbackPopup; // DeltaV
 using Content.Server.Discord;
@@ -81,5 +82,6 @@ internal static class ServerContentIoC
         deps.Register<CVarControlManager>();
         deps.Register<DiscordLink>();
         deps.Register<DiscordChatLink>();
+        deps.Register<IServerConsentManager, ServerConsentManager>();
     }
 }

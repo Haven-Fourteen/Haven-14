@@ -4,8 +4,10 @@ using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Afk;
 using Content.Server.Chat.Managers;
+using Content.Server._Common.Consent;
 using Content.Server.Connection;
 using Content.Server.Database;
+using Content.Server._DV.FeedbackPopup; // DeltaV
 using Content.Server.Discord.DiscordLink;
 using Content.Server.EUI;
 using Content.Server.GameTicking;
@@ -67,6 +69,7 @@ namespace Content.Server.Entry
         [Dependency] private readonly IStatusHost _host = default!;
         [Dependency] private readonly IVoteManager _voteManager = default!;
         [Dependency] private readonly IWatchlistWebhookManager _watchlistWebhookManager = default!;
+        [Dependency] private readonly IServerConsentManager _consentManager = default!;
         [Dependency] private readonly JobWhitelistManager _job = default!;
         [Dependency] private readonly MultiServerKickManager _multiServerKick = default!;
         [Dependency] private readonly PlayTimeTrackingManager _playTimeTracking = default!;
@@ -165,6 +168,7 @@ namespace Content.Server.Entry
             _connection.PostInit();
             _multiServerKick.Initialize();
             _cvarCtrl.Initialize();
+            _consentManager.Initialize();
         }
 
         public override void Update(ModUpdateLevel level, FrameEventArgs frameEventArgs)
